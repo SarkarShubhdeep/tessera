@@ -21,8 +21,8 @@
   --screen-dim: #6b655e;
   --screen-rule: #2a2622;
   --screen-accent: #ff5a1f;
-  --device-shell: #e9e6e1;
-  --device-edge: #c9c4bd;
+  --device-shell: #e4e7ea;
+  --device-edge: #c5cbd1;
   --font-display: "Geist Pixel", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font-sans: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -43,7 +43,7 @@
     --background: #f1f0ee; --surface: #fafaf9; --surface-2: #e8e6e3;
     --foreground: #0c0b0a; --muted-foreground: #5f5a54; --border: #cfcbc5;
     --primary: #e2470d; --primary-foreground: #ffffff; --primary-soft: rgba(226, 71, 13, 0.10);
-    --device-shell: #f7f6f4; --device-edge: #cfcbc5;
+    --device-shell: #e4e7ea; --device-edge: #c5cbd1;
     color-scheme: light;
   }
 }
@@ -51,7 +51,7 @@
   --background: #f1f0ee; --surface: #fafaf9; --surface-2: #e8e6e3;
   --foreground: #0c0b0a; --muted-foreground: #5f5a54; --border: #cfcbc5;
   --primary: #e2470d; --primary-foreground: #ffffff; --primary-soft: rgba(226, 71, 13, 0.10);
-  --device-shell: #f7f6f4; --device-edge: #cfcbc5;
+  --device-shell: #e4e7ea; --device-edge: #c5cbd1;
   color-scheme: light;
 }
 
@@ -133,22 +133,18 @@ section { border-bottom: 1px solid var(--border); }
 /* ---------- the device ---------- */
 .device-fig { margin: 0; display: grid; gap: 0.9rem; justify-items: center; min-width: 0; }
 .device {
-  position: relative; width: min(100%, 440px); aspect-ratio: 1 / 1.08; max-width: 100%;
-  background: var(--device-shell); border: 1px solid var(--device-edge);
-  padding: 7% 7% 13% 7%; transition: transform 80ms;
+  position: relative; width: min(100%, 440px); aspect-ratio: 1; max-width: 100%;
+  background: var(--device-shell); border: 1px solid var(--device-edge); border-radius: 8px;
+  padding: 4%; transition: transform 80ms;
 }
 .device.buzz { animation: buzz 140ms linear; }
 @keyframes buzz { 25% { transform: translateX(-2px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }
 .ai-btn {
-  position: absolute; right: -7px; top: 30%; width: 7px; height: 16%; background: var(--primary); border: 0; padding: 0; cursor: pointer;
+  position: absolute; top: -7px; right: 9%; width: 16%; height: 7px; background: var(--primary); border: 0; padding: 0; cursor: pointer;
 }
-.device-foot { position: absolute; left: 7%; right: 7%; bottom: 4.2%; display: flex; justify-content: space-between; align-items: center; }
-.device-foot span { font: 500 0.625rem/1 var(--font-mono); letter-spacing: 0.12em; color: #8d867e; }
-.pills { display: flex; gap: 6px; }
-.pills i { display: block; width: 22px; height: 6px; background: var(--device-edge); }
 
 .screen {
-  position: relative; width: 100%; aspect-ratio: 1; background: var(--screen); overflow: hidden;
+  position: relative; width: 100%; aspect-ratio: 1; background: var(--screen); overflow: hidden; border-radius: 5.5%;
   container-type: inline-size; touch-action: pan-y; cursor: grab;
 }
 .stage { --px: calc(100cqw / 480); position: absolute; inset: 0; color: var(--screen-ink); font-family: var(--font-sans); }
@@ -418,7 +414,6 @@ footer p { color: var(--muted-foreground); font-size: 0.875rem; max-width: 60ch;
         <div class="device" id="heroDevice">
           <div class="screen" id="heroScreen"></div>
           <span class="ai-btn" aria-hidden="true"></span>
-          <div class="device-foot"><span>ESP-MOSAICO</span><span class="pills"><i></i><i></i></span></div>
         </div>
         <figcaption class="annot"><span>480 × 480 AMOLED</span><span><b>■</b> AI button</span><span>Live preview</span></figcaption>
       </figure>
@@ -507,7 +502,6 @@ footer p { color: var(--muted-foreground); font-size: 0.875rem; max-width: 60ch;
           <div class="device" id="playDevice" style="width:min(100%,380px)">
             <div class="screen" id="playScreen" tabindex="0" aria-label="Interactive device. Use the controls below, or drag the screen sideways."></div>
             <button class="ai-btn" id="playAi" type="button" aria-label="AI button: hold to talk, tap to act"></button>
-            <div class="device-foot"><span>TRY IT</span><span class="pills"><i></i><i></i></span></div>
           </div>
           <div class="controls">
             <button class="btn" id="cHold" type="button">Hold AI</button>
